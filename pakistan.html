@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Pakistan - Explore The Beauty</title>
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+body{
+  background:#f8f9fa;
+  color:#333;
+}
+/* Navbar */
+nav{
+  background:#01411C;
+  color:white;
+  padding:15px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.logo{
+  font-size:26px;
+  font-weight:bold;
+}
+.logo span{ color:#FFD700; }
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:25px;
+}
+nav ul li a{
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+}
+nav ul li a:hover{ color:#FFD700; }
+
+/* Hero Section */
+.hero{
+  height:90vh;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=1600') center/cover;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  padding:20px;
+}
+.hero h1{ font-size:55px; margin-bottom:15px; }
+.hero p{ font-size:20px; margin-bottom:25px; }
+.btn{
+  background:#FFD700;
+  color:#01411C;
+  padding:14px 35px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
+}
+.btn:hover{ background:white; }
+
+/* Sections */
+section{ padding:70px 8%; }
+.section-title{
+  text-align:center;
+  font-size:36px;
+  color:#01411C;
+  margin-bottom:10px;
+}
+.section-sub{
+  text-align:center;
+  color:#666;
+  margin-bottom:40px;
+}
+
+/* Cards */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:25px;
+}
+.card{
+  background:white;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+.card:hover{ transform:translateY(-8px); }
+.card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+.card-content{ padding:20px; }
+.card-content h3{ color:#01411C; margin-bottom:10px; }
+.price{ color:#e67e22; font-weight:bold; font-size:18px; margin:10px 0; }
+
+/* About */
+.about{
+  background:white;
+  display:flex;
+  gap:40px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.about img{
+  width:100%;
+  max-width:500px;
+  border-radius:15px;
+}
+.about-text{ flex:1; min-width:300px; }
+.about-text h2{ color:#01411C; font-size:34px; margin-bottom:15px; }
+
+/* Contact */
+.contact{
+  background:#01411C;
+  color:white;
+  text-align:center;
+}
+.contact h2{ margin-bottom:20px; font-size:34px; }
+form{
+  max-width:500px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+input, textarea{
+  padding:15px;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+}
+
+/* Footer */
+footer{
+  background:#012b12;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+@media(max-width:768px){
+  .hero h1{ font-size:36px; }
+  nav{ flex-direction:column; gap:15px; }
+  nav ul{ flex-wrap:wrap; justify-content:center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Travel <span>Pakistan</span></div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero" id="home">
+  <h1>Explore The Beauty of Pakistan</h1>
+  <p>From Hunza Valley to Skardu, Discover Paradise on Earth</p>
+  <a href="#destinations" class="btn">Start Your Journey</a>
+</div>
+
+<section id="destinations">
+  <h2 class="section-title">Top Destinations</h2>
+  <p class="section-sub">Pakistan ki sab se khubsurat jaghein</p>
+  <div class="cards">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=800">
+      <div class="card-content">
+        <h3>Hunza Valley</h3>
+        <p>Mountains, lakes aur Attabad Lake ka khubsurat nazara.</p>
+        <div class="price">Rs. 45,000 / Person</div>
+        <button class="btn" onclick="bookNow('Hunza Valley')">Book Now</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800">
+      <div class="card-content">
+        <h3>Skardu</h3>
+        <p>Shangrila Resort, Upper Kachura Lake aur Deosai Plains.</p>
+        <div class="price">Rs. 55,000 / Person</div>
+        <button class="btn" onclick="bookNow('Skardu')">Book Now</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800">
+      <div class="card-content">
+        <h3>Swat Valley</h3>
+        <p>Pakistan ka Switzerland, Kalam aur Malam Jabba.</p>
+        <div class="price">Rs. 35,000 / Person</div>
+        <button class="btn" onclick="bookNow('Swat Valley')">Book Now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="packages" style="background:#eef7f0;">
+  <h2 class="section-title">Tour Packages</h2>
+  <p class="section-sub">Family, Couple aur Group Tours</p>
+  <div class="cards">
+    <div class="card"><div class="card-content"><h3>5 Days Hunza Tour</h3><p>Hotel + Transport + Breakfast included</p><div class="price">Rs. 45,000</div></div></div>
+    <div class="card"><div class="card-content"><h3>7 Days Skardu Tour</h3><p>Hotel + Transport + Guide included</p><div class="price">Rs. 65,000</div></div></div>
+    <div class="card"><div class="card-content"><h3>3 Days Naran Tour</h3><p>Hotel + Transport included</p><div class="price">Rs. 28,000</div></div></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?w=800">
+  <div class="about-text">
+    <h2>About Travel Pakistan</h2>
+    <p>Hum Pakistan bhar mein best tour services dete hain. 10 saal ka experience, safe travel, best hotels aur professional guides ke sath aapka safar yaadgar banate hain.</p>
+    <br>
+    <p><b>✓ 5000+ Happy Customers</b><br><b>✓ Best Price Guarantee</b><br><b>✓ 24/7 Support</b></p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Book Your Tour</h2>
+  <form onsubmit="submitForm(event)">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="tel" id="phone" placeholder="Phone Number" required>
+    <input type="text" id="place" placeholder="Where do you want to go?" required>
+    <textarea placeholder="Your Message" rows="4"></textarea>
+    <button class="btn" type="submit">Send Booking</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2026 Travel Pakistan | Made with ❤️ in Pakistan</p>
+  <p>Call: 0300-1234567 | Email: info@travelpakistan.pk</p>
+</footer>
+
+<script>
+function bookNow(place){
+  document.getElementById('place').value = place;
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+  alert(place + " select ho gaya hai. Neeche form fill karein.");
+}
+function submitForm(e){
+  e.preventDefault();
+  let name = document.getElementById('name').value;
+  alert("Shukriya " + name + "! Aapki booking mil gayi hai. Hum jald call karein ge.");
+}
+</script>
+
+</body>
+</html>
